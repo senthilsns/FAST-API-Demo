@@ -58,17 +58,21 @@ def course_by_id(course_id:int):
             detail = "Course Not Found"
         )
     return course
+
 @app.get(f"{base_path}/users")
 def get_user_details():
     return  student_repo.get_users()
+
 
 @app.post(f"{base_path}/insertUser",status_code=201)
 def create_user(user:User):
     return  student_repo.insert_user(user)
 
+
 @app.put(f"{base_path}/user/{{user_id}}/updateUser")
 def update_user(user_id: int, user: User):
     return student_repo.update_user(user_id, user)
+
 
 @app.delete(f"{base_path}/user/{{user_id}}/deleteUser")
 def delete_user(user_id: int):
