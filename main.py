@@ -1,10 +1,10 @@
-# This is a sample Python script.
-from typing import reveal_type
+
 
 from fastapi import FastAPI , HTTPException
 from course_service import courses
 from pydantic import BaseModel, Field, EmailStr
 import student_repo
+
 app = FastAPI()
 
 base_path = "/api/v1"
@@ -20,6 +20,7 @@ def welcome_msg():
     return {
         "message": "Welcome to FastAPI"
     }
+
 
 @app.get("/greet")
 def greet_msg():
