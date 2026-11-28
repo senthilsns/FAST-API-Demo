@@ -13,12 +13,7 @@ base_path = "/api/v1"
 class User(BaseModel):
     username: str = Field(...,min_length=3, max_length=20)
     email: EmailStr = Field(...)
-    # @field_validator("email")
-    # @classmethod
-    # def check_company_domain(cls, v: str) -> str:
-    #     if not v.endswith("@gmail.com"):
-    #         raise ValueError("Must be a gmail address")
-    #     return v
+
 
 @app.get("/welcome")
 def welcome_msg():
